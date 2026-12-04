@@ -54,7 +54,7 @@
   },
   "devDependencies": {
     "@oclif/test": "^5.0.0",
-    "@types/diff": "^5.2.3"
+    "@types/diff": "^8.0.0"
   },
   "oclif": {
     "bin": "pricectl",
