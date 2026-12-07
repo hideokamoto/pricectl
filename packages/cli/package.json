@@ -48,13 +48,13 @@
     "@oclif/plugin-help": "^6.3.0",
     "stripe": "^23.0.0",
     "chalk": "^4.1.2",
-    "diff": "^5.2.2",
+    "diff": "^8.0.0",
     "esbuild-register": "^3.6.0",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@oclif/test": "^5.0.0",
-    "@types/diff": "^5.2.3"
+    "@types/diff": "^8.0.0"
   },
   "oclif": {
     "bin": "pricectl",
