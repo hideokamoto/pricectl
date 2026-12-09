@@ -44,7 +44,7 @@
   "dependencies": {
     "@pricectl/core": "workspace:^",
     "@pricectl/constructs": "workspace:^",
-    "@oclif/core": "^3.27.0",
+    "@oclif/core": "^5.0.0",
     "@oclif/plugin-help": "^6.3.0",
     "stripe": "^23.0.0",
     "chalk": "^4.1.2",
