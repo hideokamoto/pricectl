@@ -1,4 +1,5 @@
-import { Command, Flags, ux } from '@oclif/core';
+import { Command, Flags } from '@oclif/core';
+import { confirm } from '../engine/confirm';
 import chalk from 'chalk';
 import Stripe from 'stripe';
 import { loadApp } from '../app';
@@ -93,7 +94,7 @@ export default class Destroy extends Command {
       }
       if (approval === 'confirm') {
         this.log(chalk.bold('This action cannot be undone!'));
-        if (!(await ux.confirm('Do you want to proceed? [y/n]'))) {
+        if (!(await confirm('Do you want to proceed? [y/n]'))) {
           this.log('Destruction cancelled.');
           return;
         }

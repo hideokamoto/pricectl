@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc",
     "clean": "rimraf dist",
-    "test": "jest --passWithNoTests",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --passWithNoTests",
     "lint": "eslint src --ext .ts",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "pnpm --filter \"@pricectl/cli^...\" run build",

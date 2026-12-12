@@ -1,4 +1,5 @@
-import { Command, Flags, ux } from '@oclif/core';
+import { Command, Flags } from '@oclif/core';
+import { confirm } from '../engine/confirm';
 import chalk from 'chalk';
 import Stripe from 'stripe';
 import { loadApp } from '../app';
@@ -99,7 +100,7 @@ export default class Deploy extends Command {
           exit: 1,
         });
       }
-      if (approval === 'confirm' && !(await ux.confirm('Remove the resources above from Stripe? [y/n]'))) {
+      if (approval === 'confirm' && !(await confirm('Remove the resources above from Stripe? [y/n]'))) {
         this.log('Deployment cancelled. No changes were made.');
         return;
       }

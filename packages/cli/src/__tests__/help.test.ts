@@ -1,4 +1,5 @@
 import * as path from 'path';
+import { format } from 'util';
 import { Config } from '@oclif/core';
 import PricectlHelp, { DOCS_URL } from '../help';
 
@@ -15,10 +16,15 @@ async function renderHelp(argv: string[]): Promise<string> {
     stdout += String(chunk);
     return true;
   });
+  // oclif 5 prints through console.log, which jest does not route to process.stdout
+  const log = jest.spyOn(console, 'log').mockImplementation((...args: unknown[]) => {
+    stdout += `${format(...args)}\n`;
+  });
   try {
     await new PricectlHelp(config, { stripAnsi: true }).showHelp(argv);
   } finally {
     write.mockRestore();
+    log.mockRestore();
   }
   // Join the lines oclif wraps at the terminal width, so that assertions do not depend on it
   return stdout.replace(ANSI, '').replace(/\n {2,}/g, ' ');
