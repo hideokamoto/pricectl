@@ -22,7 +22,7 @@ module.exports = {
       varsIgnorePattern: '^_',
       destructuredArrayIgnorePattern: '^_'
     }],
-    '@typescript-eslint/no-var-requires': 'off', // Allow dynamic requires in CLI
+    '@typescript-eslint/no-require-imports': 'off', // Allow dynamic requires in CLI (successor of no-var-requires)
   },
   ignorePatterns: ['dist', 'node_modules', '*.js', '!.eslintrc.js', '!jest.config.js'],
 };
