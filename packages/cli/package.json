@@ -14,8 +14,8 @@
   "scripts": {
     "build": "tsc",
     "clean": "rimraf dist",
-    "test": "jest --passWithNoTests",
-    "lint": "eslint src --ext .ts",
+    "test": "node --max-old-space-size=768 ../../node_modules/jest/bin/jest.js --passWithNoTests",
+    "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "pnpm --filter \"@pricectl/cli^...\" run build",
     "prepublishOnly": "pnpm run build"
