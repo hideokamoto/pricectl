@@ -33,7 +33,7 @@
   },
   "packageManager": "pnpm@10.34.10",
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=22.0.0",
     "pnpm": ">=10.5.1"
   },
   "repository": {
