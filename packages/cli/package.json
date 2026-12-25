@@ -14,14 +14,14 @@
   "scripts": {
     "build": "tsc",
     "clean": "rimraf dist",
-    "test": "node --max-old-space-size=768 ../../node_modules/jest/bin/jest.js --passWithNoTests",
+    "test": "node --max-old-space-size=768 --experimental-vm-modules ../../node_modules/jest/bin/jest.js --passWithNoTests",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "pnpm --filter \"@pricectl/cli^...\" run build",
     "prepublishOnly": "pnpm run build"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "keywords": ["stripe", "iac", "cli"],
   "repository": {
@@ -44,7 +44,7 @@
   "dependencies": {
     "@pricectl/core": "workspace:^",
     "@pricectl/constructs": "workspace:^",
-    "@oclif/core": "^3.27.0",
+    "@oclif/core": "^5.0.0",
     "@oclif/plugin-help": "^6.3.0",
     "stripe": "^23.0.0",
     "chalk": "^4.1.2",

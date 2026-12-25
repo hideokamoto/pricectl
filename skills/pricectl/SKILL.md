@@ -2,7 +2,7 @@
 name: pricectl
 description: Define and deploy Stripe pricing (products, prices, coupons, entitlement features, billing meters) as TypeScript code with the pricectl CLI. Use this skill whenever a project has a pricectl.ts or pricectl.lock.json, depends on @pricectl/cli, @pricectl/core or @pricectl/constructs, or the user wants to create, change, preview, deploy or remove Stripe products, prices or coupons from code, even if they do not name pricectl. Covers pricectl init, lint, synth, diff, plan, deploy and destroy, and how to run them without changing Stripe by surprise.
 license: MIT
-compatibility: Requires Node.js 20 or later, npm or another Node.js package manager, network access to the Stripe API, and a Stripe API key in STRIPE_SECRET_KEY.
+compatibility: Requires Node.js 22 or later, npm or another Node.js package manager, network access to the Stripe API, and a Stripe API key in STRIPE_SECRET_KEY.
 ---
 
 # pricectl
@@ -20,7 +20,7 @@ plan first and only applies it once they have said yes.
 Check these before running any command, and tell the user what is missing instead of working
 around it.
 
-- **Node.js 20 or later** (`node --version`). `@pricectl/cli` and the Stripe SDK it uses
+- **Node.js 22 or later** (`node --version`). `@pricectl/cli` and the oclif framework it uses
   require it.
 - **The CLI.** In a project made with `pricectl init`, `@pricectl/cli` is a dev dependency, so
   run `npx pricectl <command>` after `npm install`. Otherwise it can be installed globally with
