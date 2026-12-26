@@ -1,4 +1,19 @@
+const vm = require('vm');
 const baseConfig = require('../../jest.config');
+
+// chalk 6 ships ES modules only. With --experimental-vm-modules on Node 24.9 or later, jest
+// require()s those natively, and a chalk compiled to CommonJS would then run as an ES module and
+// fail with "exports is not defined". On older Node jest cannot, so chalk has to be compiled.
+// This is the check jest-runtime itself makes (supportsSyncEvaluate).
+const jestRequiresEsm = typeof vm.SourceTextModule?.prototype.hasAsyncGraph === 'function';
+const chalkTransform = jestRequiresEsm
+  ? {}
+  : {
+      '/node_modules/chalk/.+\\.js$': [
+        'ts-jest',
+        { tsconfig: { allowJs: true, module: 'commonjs', target: 'ES2022' }, diagnostics: false },
+      ],
+    };
 
 module.exports = {
   ...baseConfig,
@@ -17,6 +32,8 @@ module.exports = {
   transform: {
     ...baseConfig.transform,
     '^.+\\.ts$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.test.json' }],
+    ...chalkTransform,
   },
+  transformIgnorePatterns: ['/node_modules/(?!(?:\\.pnpm/chalk@6[^/]*/node_modules/)?chalk/)'],
   testPathIgnorePatterns: ['/__tests__/helpers/', '/__tests__/fixtures/'],
 };
