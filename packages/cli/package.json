@@ -50,7 +50,7 @@
     "chalk": "^4.1.2",
     "diff": "^8.0.0",
     "esbuild-register": "^3.6.0",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.0"
   },
   "devDependencies": {
     "@oclif/test": "^5.0.0",

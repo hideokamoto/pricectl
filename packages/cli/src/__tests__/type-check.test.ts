@@ -82,6 +82,7 @@ describe('compilerOptionsForLint', () => {
       skipLibCheck: true,
       forceConsistentCasingInFileNames: true,
       resolveJsonModule: true,
+      ignoreDeprecations: '6.0',
     });
   });
 
@@ -99,6 +100,7 @@ describe('compilerOptionsForLint', () => {
       module: ts.ModuleKind.ESNext,
       outDir: '/project/dist',
       noEmit: true,
+      ignoreDeprecations: '6.0',
       noCheck: false,
     });
   });

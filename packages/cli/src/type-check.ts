@@ -45,10 +45,12 @@ export function compilerOptionsForLint(
   ts: typeof TypeScript,
   project: TypeScript.CompilerOptions | undefined,
 ): TypeScript.CompilerOptions {
+  // TypeScript 6 reports `moduleResolution: node` (node10), which `pricectl init` writes, as deprecated.
+  const accepted = { ignoreDeprecations: '6.0' };
   if (project) {
-    return { ...project, noEmit: true, noCheck: false };
+    return { ...project, ...accepted, noEmit: true, noCheck: false };
   }
-  return ts.convertCompilerOptionsFromJson(DEFAULT_LINT_COMPILER_OPTIONS, '').options;
+  return ts.convertCompilerOptionsFromJson({ ...DEFAULT_LINT_COMPILER_OPTIONS, ...accepted }, '').options;
 }
 
 /** What `pricectl lint` found in a stack definition. */
