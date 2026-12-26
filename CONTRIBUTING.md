@@ -6,7 +6,7 @@ Thank you for your interest in contributing to pricectl! This document provides 
 
 ### Prerequisites
 
-- Node.js >= 20.0.0 (the `stripe` SDK the CLI depends on requires Node.js 20)
+- Node.js >= 22.0.0 (`@oclif/core`, which the CLI depends on, requires Node.js 22)
 - pnpm >= 10.5.1 (the first version that applies the `overrides` in `pnpm-workspace.yaml`; older versions fail `pnpm install --frozen-lockfile`)
 - A Stripe account (for testing)
 

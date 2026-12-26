@@ -11,7 +11,7 @@ npm install -g @pricectl/cli
 pnpm add -g @pricectl/cli
 ```
 
-Requires Node.js 20 or later. After installation the `pricectl` binary is available on your `PATH`.
+Requires Node.js 22.12 or later. After installation the `pricectl` binary is available on your `PATH`.
 
 ## Quick Start
 
