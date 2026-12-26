@@ -27,7 +27,7 @@ pricectl is an Infrastructure as Code (IaC) tool for Stripe pricing resources. I
 
 ### Installation
 
-Requires Node.js 20 or later.
+Requires Node.js 22 or later.
 
 ```bash
 # Using npm

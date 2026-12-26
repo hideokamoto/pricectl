@@ -1,5 +1,7 @@
 import * as path from 'path';
-import { Command, Config, ux } from '@oclif/core';
+import { format } from 'util';
+import { Command, Config } from '@oclif/core';
+import * as prompt from '../../engine/confirm';
 
 type CommandClass = { run(argv: string[], config: Config): Promise<unknown> };
 
@@ -38,7 +40,11 @@ export async function runCommand(command: CommandClass, argv: string[], options:
     stdout += String(chunk);
     return true;
   });
-  const confirm = jest.spyOn(ux, 'confirm').mockImplementation(async () => {
+  // oclif 5 prints through console.log, which jest does not route to process.stdout
+  const log = jest.spyOn(console, 'log').mockImplementation((...args: unknown[]) => {
+    stdout += `${format(...args)}\n`;
+  });
+  const confirm = jest.spyOn(prompt, 'confirm').mockImplementation(async () => {
     if (options.confirm === undefined) throw new Error('Unexpected confirmation prompt');
     return options.confirm;
   });
@@ -58,6 +64,7 @@ export async function runCommand(command: CommandClass, argv: string[], options:
     return { stdout: stdout.replace(ANSI, ''), error: err, exitCode: err?.oclif?.exit ?? 1 };
   } finally {
     write.mockRestore();
+    log.mockRestore();
     confirm.mockRestore();
     process.stdin.isTTY = originalTty;
     process.env = originalEnv;
