@@ -66,7 +66,7 @@ export default class Init extends Command {
         },
         devDependencies: {
           '@pricectl/cli': pricectlVersion,
-          '@types/node': '^20.10.0',
+          '@types/node': '^22.0.0',
           typescript: '^5.3.3',
         },
       };
