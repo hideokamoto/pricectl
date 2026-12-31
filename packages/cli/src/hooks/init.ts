@@ -9,7 +9,7 @@ const hook: Hook<'init'> = async function () {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const { register } = require('esbuild-register');
   register({
-    target: 'node18',
+    target: 'node22',
   });
 };
 
