@@ -283,7 +283,7 @@ importers:
     dependencies:
       '@oclif/core':
         specifier: ^5.0.0
-        version: 5.1.20
+        version: 5.1.23
       '@oclif/plugin-help':
         specifier: ^7.0.0
         version: 7.0.16
@@ -311,7 +311,7 @@ importers:
     devDependencies:
       '@oclif/test':
         specifier: ^5.0.0
-        version: 5.0.3(@oclif/core@5.1.20)(supports-color@8.1.1)
+        version: 5.0.3(@oclif/core@5.1.23)(supports-color@8.1.1)
       '@types/diff':
         specifier: ^8.0.0
         version: 8.0.0
@@ -955,8 +955,8 @@ packages:
       '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
       '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
 
-  '@oclif/core@5.1.20':
-    resolution: {integrity: sha512-rNDBHedPqEQv4ywaj9lCOURroG+VN7gduvVpXNADECYPpXMkYPSj23wF7WN2Fto8mbrAXm0s//hYbIMI3so7tg==}
+  '@oclif/core@5.1.23':
+    resolution: {integrity: sha512-ee4UKoNqeO3MMCDdVqIgzki0NL79xGaGqJJPR9YETrjHei5GK7f65yHRePgGh89DO5z/CGecZnpcgSpMox/epQ==}
     engines: {node: '>=22.0.0'}
 
   '@oclif/plugin-help@7.0.16':
@@ -3291,7 +3291,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
-  '@oclif/core@5.1.20':
+  '@oclif/core@5.1.23':
     dependencies:
       ansi-escapes: 4.3.2
       ansis: 3.17.0
@@ -3302,7 +3302,7 @@ snapshots:
       get-package-type: 0.1.0
       indent-string: 4.0.0
       lilconfig: 3.1.3
-      minimatch: 11.0.22
+      minimatch: 11.0.30
       semver: 7.8.6
       string-width: 4.2.3
       supports-color: 8.1.1
@@ -3314,11 +3314,11 @@ snapshots:
 
   '@oclif/plugin-help@7.0.16':
     dependencies:
-      '@oclif/core': 5.1.20
+      '@oclif/core': 5.1.23
 
-  '@oclif/test@5.0.3(@oclif/core@5.1.20)(supports-color@8.1.1)':
+  '@oclif/test@5.0.3(@oclif/core@5.1.23)(supports-color@8.1.1)':
     dependencies:
-      '@oclif/core': 5.1.20
+      '@oclif/core': 5.1.23
       ansis: 3.17.0
       debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:
