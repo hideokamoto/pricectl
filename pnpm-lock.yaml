@@ -286,7 +286,7 @@ importers:
         version: 5.1.23
       '@oclif/plugin-help':
         specifier: ^7.0.0
-        version: 7.0.16
+        version: 7.0.18
       '@pricectl/constructs':
         specifier: workspace:^
         version: link:../constructs
@@ -959,8 +959,8 @@ packages:
     resolution: {integrity: sha512-ee4UKoNqeO3MMCDdVqIgzki0NL79xGaGqJJPR9YETrjHei5GK7f65yHRePgGh89DO5z/CGecZnpcgSpMox/epQ==}
     engines: {node: '>=22.0.0'}
 
-  '@oclif/plugin-help@7.0.16':
-    resolution: {integrity: sha512-wVbeYWfBsv6Oe5+pVEweVMHUiaY0BN98liGQcV0wXsU2CaNC0M2ne3LJazqoCoUeeE8ZN5NrfVKX6S9HdyhO0w==}
+  '@oclif/plugin-help@7.0.18':
+    resolution: {integrity: sha512-wam8Og/OgTcs8Vb6rJgGDXDggvRvJ03dzboIPefGCKrOrM2kSPbImGzIl8RTQvTwnneTxQvKNgubOTKhns5nUw==}
     engines: {node: '>=22.0.0'}
 
   '@oclif/test@5.0.3':
@@ -3312,7 +3312,7 @@ snapshots:
       wrap-ansi: 7.0.0
       wsl-utils: 0.4.0
 
-  '@oclif/plugin-help@7.0.16':
+  '@oclif/plugin-help@7.0.18':
     dependencies:
       '@oclif/core': 5.1.23
 
